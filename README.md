@@ -2,6 +2,23 @@
 
 Agent-driven video editing, one folder per video.
 
+<table>
+<tr>
+<td><img src="docs/media/peekaboo.gif" width="100%"><br><sub>Characters that act and react: a jump scare, startle and shiver (<code>tools/cast</code>)</sub></td>
+<td><img src="docs/media/jeepney.gif" width="100%"><br><sub>3D worlds with practical lights, a camera that rides along (<code>tools/blend</code>)</sub></td>
+</tr>
+<tr>
+<td><img src="docs/media/interactions.gif" width="100%"><br><sub>The rig: hops that squash on landing, glances, greetings, bumps</sub></td>
+<td><img src="docs/media/nerd.gif" width="100%"><br><sub>Close-ups and follow-alongs, face sets that swap on exact frames</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/media/finale.gif" width="100%"><br><sub>Falling 3D text, the whole cast on cue with the music's beats</sub></td>
+</tr>
+</table>
+
+<sub>From a showcase video made with papercut, in its author's own style (printed paper, grain, dither, on twos).
+Out of the box the tools render plain; looks like this come from <a href="#styles">styles</a>.</sub>
+
 ```bash
 # setup: FFmpeg, Node 22.18+, Python 3.14 or older
 npm install
