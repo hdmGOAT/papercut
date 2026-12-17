@@ -1,0 +1,33 @@
+{
+ "extends": [
+  "inked"
+ ],
+ "blend": {
+  "shadow_screen": {
+   "kind": "dots",
+   "size": 9,
+   "cover": 0.42,
+   "angle": 45
+  },
+  "print": {
+   "misreg": [
+    3,
+    -2
+   ],
+   "jitter": 0.8,
+   "paper": 0.06,
+   "grain": 0.04,
+   "dither": {
+    "levels": 7,
+    "cell": 2
+   }
+  }
+ },
+ "anim": {
+  "dither": "bayer8",
+  "grain": 0.03,
+  "flicker": 0.03,
+  "vignette": 0.4,
+  "dust": 2
+ }
+}

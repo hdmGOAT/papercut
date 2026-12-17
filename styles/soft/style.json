@@ -1,0 +1,10 @@
+{
+ "blend": {
+  "shading": {
+   "form": 0.35,
+   "highlight": 0.2,
+   "ao": 0.4,
+   "ao_distance": 0.6
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "about": "Cha-ching: a short crank into the register bell. No drawer.",
+ "length": 1.6,
+ "hit": 0.12,
+ "room": {"size": 0.25, "mix": 0.1, "tone": 6000},
+ "layers": [
+  {"name": "crank", "type": "clicks", "at": 0, "gain": 0.8, "count": 6, "span": 0.1, "curve": 1.25, "band": [2200, 10000], "ring": [1750, 3200]},
+  {"name": "bell",  "type": "ring", "at": 0.12, "gain": 0.7, "freqs": [2350, 5452, 9588, 12690, 16215], "decays": [1.1, 0.55, 0.3, 0.2, 0.11], "amps": [1, 0.5, 0.3, 0.16, 0.08], "spread": 0.005, "shimmer": 0.18},
+  {"name": "bell",  "type": "hit",  "at": 0.12, "gain": 0.25, "band": [3500, 15000], "decay": 0.0012}
+ ]
+}

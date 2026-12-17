@@ -1,0 +1,12 @@
+{
+ "blend": {
+  "on": 2,
+  "ink_fps": 12,
+  "outline": {
+   "boil": 1.0
+  }
+ },
+ "anim": {
+  "boilFps": 12
+ }
+}

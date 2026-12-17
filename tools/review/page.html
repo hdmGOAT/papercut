@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review</title>
+<style>
+  :root {
+    --paper: #f4f1ea; --card: #fffdf8; --ink: #1f1d1a; --muted: #7a746a; --line: #e2ddd2;
+    --accent: #c2410c; --accent-soft: #fbe6da; --wave: #b9b2a5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #191816; --card: #222120; --ink: #ece8e0; --muted: #9a9387; --line: #34322e;
+            --accent: #f0864f; --accent-soft: #3a2a20; --wave: #5d5850; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line);
+           padding: 12px 16px; display: flex; align-items: baseline; gap: 10px; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+  header .status { color: var(--muted); font-size: 13px; margin-left: auto; }
+  main { max-width: 980px; margin: 0 auto; padding: 12px 12px 60px; }
+  .empty { color: var(--muted); text-align: center; padding: 60px 20px; }
+  .group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 14px; }
+  .group > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .group > summary::-webkit-details-marker { display: none; }
+  .group h2 { font-size: 16px; margin: 0; font-weight: 650; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .picked { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+            padding: 2px 8px; border-radius: 99px; }
+  .body { padding: 0 16px 16px; }
+  .posted-note { margin: 0 0 12px; color: var(--muted); }
+  .opts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .opt { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--paper);
+         transition: border-color .15s, background-color .15s; }
+  .opt.is-pick { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .opt-label { font-weight: 650; }
+  .opt-dur { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .pick { margin-left: auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+          border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .opt.is-pick .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .audio { display: flex; gap: 8px; align-items: center; }
+  .play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+          background: var(--card); color: var(--ink); font-size: 14px; cursor: pointer; }
+  canvas.wave { flex: 1 1 0; min-width: 0; width: 0; height: 56px; display: block; cursor: pointer; touch-action: manipulation; }
+  details.group.fresh { animation: fresh 2.4s ease-out; }
+  @keyframes fresh { from { box-shadow: 0 0 0 3px #f6c445; } to { box-shadow: 0 0 0 3px transparent; } }
+  video, img.still { width: 100%; border-radius: 6px; display: block; background: #000; }
+  img.still { background: transparent; }
+  textarea { width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+             background: var(--card); color: var(--ink); font: inherit; font-size: 14px; resize: vertical; min-height: 36px; }
+  textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .saved { color: var(--muted); font-size: 12px; height: 16px; }
+  .group-note textarea { min-height: 44px; }
+  .older { color: var(--muted); font-size: 13px; margin: 22px 4px 8px; }
+  a.file { color: var(--accent); }
+</style>
+</head>
+<body>
+<header><h1>Review</h1><span class="status" id="status"></span></header>
+<main id="main"><div class="empty">Loading…</div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => s == null ? '' : s < 10 ? s.toFixed(2) + ' s' : s < 60 ? s.toFixed(1) + ' s' : `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+const ago = iso => { const m = (Date.now() - new Date(iso)) / 60000;
+  return m < 1 ? 'just now' : m < 60 ? `${Math.round(m)} min ago` : m < 1440 ? `${Math.round(m/60)} h ago` : new Date(iso).toLocaleDateString(); };
+
+let state = { groups: [], feedback: {} }, sig = '', playing = null, seen = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) } : {});
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+function render() {
+  const main = $('#main');
+  const groups = [...state.groups].reverse();
+  if (!groups.length) { main.innerHTML = '<div class="empty">Nothing posted yet.</div>'; return; }
+  const open = new Set([...document.querySelectorAll('details.group[open]')].map(d => d.dataset.id));
+  const first = !main.querySelector('details');
+  const fresh = new Set(seen ? groups.filter(g => !seen.has(g.id)).map(g => g.id) : []);  // posted since the page loaded
+  seen = new Set(groups.map(g => g.id));
+  main.innerHTML = groups.map((g, i) => {
+    const fb = state.feedback[g.id] || {}, notes = fb.notes || {};
+    const pick = g.options.find(o => o.key === fb.pick);
+    const isOpen = first ? (i < 4 || location.hash === '#' + g.id) : (open.has(g.id) || fresh.has(g.id));
+    return `${i === 4 ? '<div class="older">Older</div>' : ''}
+    <details class="group${fresh.has(g.id) ? ' fresh' : ''}" id="${esc(g.id)}" data-id="${esc(g.id)}" ${isOpen ? 'open' : ''}>
+      <summary><h2>${esc(g.name)}</h2>
+        <span class="meta">${g.round > 1 ? 'round ' + g.round + ' · ' : ''}${g.project ? esc(g.project) + ' · ' : ''}${g.options.length} option${g.options.length > 1 ? 's' : ''} · ${ago(g.posted)}</span>
+        ${pick ? `<span class="picked">picked ${esc(pick.label)}</span>` : ''}</summary>
+      <div class="body">
+        ${g.note ? `<p class="posted-note">${esc(g.note)}</p>` : ''}
+        <div class="opts">${g.options.map(o => option(g, o, fb, notes)).join('')}</div>
+        <div class="group-note"><textarea data-group="${esc(g.id)}" data-key="group" placeholder="Note on the whole set">${esc(notes.group || '')}</textarea>
+        <div class="saved"></div></div>
+      </div>
+    </details>`;
+  }).join('');
+  main.querySelectorAll('canvas.wave').forEach(drawWave);
+  if (first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+function option(g, o, fb, notes) {
+  const src = '/media/' + o.file.split('/').map(encodeURIComponent).join('/');
+  let media;
+  if (o.kind === 'audio') media = `<div class="audio"><button class="play" data-src="${src}" aria-label="Play">▶</button>
+      <canvas class="wave" data-src="${src}" data-g="${esc(g.id)}" data-k="${esc(o.key)}"></canvas></div>`;
+  else if (o.kind === 'video') media = `<video src="${src}#t=0.05" controls playsinline preload="metadata"></video>`;
+  else if (o.kind === 'image') media = `<a href="${src}" target="_blank"><img class="still" src="${src}" loading="lazy" alt=""></a>`;
+  else media = `<a class="file" href="${src}" target="_blank">${esc(o.file.split('/').pop())}</a>`;
+  return `<div class="opt ${fb.pick === o.key ? 'is-pick' : ''}">
+    <div class="opt-head"><span class="opt-label">${esc(o.label)}</span><span class="opt-dur">${fmt(o.dur)}</span>
+      <button class="pick" data-group="${esc(g.id)}" data-key="${esc(o.key)}">${fb.pick === o.key ? 'Picked' : 'Pick'}</button></div>
+    ${media}
+    <textarea data-group="${esc(g.id)}" data-key="${esc(o.key)}" rows="1" placeholder="Note">${esc(notes[o.key] || '')}</textarea>
+    <div class="saved"></div></div>`;
+}
+
+// ---- waveforms + audio (one sound at a time, for A/B) ----
+const waves = {};
+function waveFor(c) { const g = state.groups.find(g => g.id === c.dataset.g); return g?.options.find(o => o.key === c.dataset.k)?.wave; }
+function drawWave(c, progress = 0) {
+  const w = waveFor(c), dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  const x = c.getContext('2d'); x.scale(dpr, dpr);
+  const css = getComputedStyle(document.documentElement);
+  if (!w) { x.fillStyle = css.getPropertyValue('--line'); x.fillRect(0, H/2 - 1, W, 2); return; }
+  const n = w.max.length, peak = Math.max(1e-3, ...w.max.map(Math.abs), ...w.min.map(Math.abs));
+  for (let i = 0; i < n; i++) {
+    const px = i / n * W, top = H/2 - w.max[i] / peak * H/2 * 0.92, bot = H/2 - w.min[i] / peak * H/2 * 0.92;
+    x.fillStyle = i / n < progress ? css.getPropertyValue('--accent') : css.getPropertyValue('--wave');
+    x.fillRect(px, top, Math.max(1, W / n), Math.max(1, bot - top));
+  }
+}
+function play(src, at = 0) {
+  if (playing) { playing.audio.pause(); reset(playing.src); }
+  const audio = new Audio(src);
+  playing = { src, audio };
+  audio.currentTime = at;
+  audio.play().catch(() => {});
+  const btn = $(`button.play[data-src="${src}"]`); if (btn) btn.textContent = '■';
+  const tick = () => {
+    if (!playing || playing.audio !== audio) return;
+    const c = $(`canvas.wave[data-src="${src}"]`);
+    if (c && audio.duration) drawWave(c, audio.currentTime / audio.duration);
+    if (!audio.ended && !audio.paused) requestAnimationFrame(tick); else { reset(src); playing = null; }
+  };
+  requestAnimationFrame(tick);
+}
+function reset(src) {
+  const b = $(`button.play[data-src="${src}"]`); if (b) b.textContent = '▶';
+  const c = $(`canvas.wave[data-src="${src}"]`); if (c) drawWave(c, 0);
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.matches('button.play')) {
+    if (playing?.src === t.dataset.src) { playing.audio.pause(); reset(t.dataset.src); playing = null; }
+    else play(t.dataset.src);
+  } else if (t.matches('canvas.wave')) {
+    const w = waveFor(t), r = t.getBoundingClientRect();
+    play(t.dataset.src, w ? (e.clientX - r.left) / r.width * w.dur : 0);
+  } else if (t.matches('button.pick')) {
+    const g = t.dataset.group, cur = state.feedback[g]?.pick;
+    const pick = cur === t.dataset.key ? null : t.dataset.key;
+    state.feedback[g] = await api('/api/feedback', { group: g, pick });
+    render();
+  }
+});
+
+let noteTimers = {};
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.matches('textarea')) return;
+  const id = t.dataset.group + '/' + t.dataset.key;
+  clearTimeout(noteTimers[id]);
+  t.nextElementSibling.textContent = '…';
+  noteTimers[id] = setTimeout(() => saveNote(t), 700);
+});
+async function saveNote(t) {
+  try {
+    state.feedback[t.dataset.group] = await api('/api/feedback', { group: t.dataset.group, key: t.dataset.key, note: t.value });
+    t.nextElementSibling.textContent = 'saved';
+  } catch { t.nextElementSibling.textContent = 'not saved, check the connection'; }
+}
+
+async function poll() {
+  try {
+    const s = await api('/api/state');
+    const nsig = JSON.stringify(s);
+    $('#status').textContent = '';
+    const typing = document.activeElement?.matches('textarea');
+    const watching = [...document.querySelectorAll('video')].some(v => !v.paused && !v.ended);
+    if (nsig !== sig && !typing && !playing && !watching) { sig = nsig; state = s; render(); }
+  } catch { $('#status').textContent = 'offline'; }
+}
+poll(); setInterval(poll, 2000);
+// phones pause timers in background tabs: catch up the moment the page is back
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+addEventListener('pageshow', poll); addEventListener('focus', poll);
+document.addEventListener('focusout', () => setTimeout(poll, 50));
+document.addEventListener('ended', poll, true); document.addEventListener('pause', poll, true);
+addEventListener('resize', () => document.querySelectorAll('canvas.wave').forEach(c => drawWave(c)));
+</script>
+</body>
+</html>

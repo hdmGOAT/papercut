@@ -1,0 +1,4 @@
+{
+ "anim": {"palette": ["#0d0c0b", "#26221e", "#463f37", "#746a5b", "#aca18d", "#e4d8c0"],
+          "dither": "bayer8", "grain": 0.03, "flicker": 0.035, "vignette": 0.45, "dust": 2, "boilFps": 12}
+}

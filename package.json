@@ -1,0 +1,28 @@
+{
+  "name": "papercut",
+  "version": "1.0.0",
+  "description": "Agent-driven video editing workspace: JSON plans and timelines, rendered with Remotion",
+  "scripts": {
+    "build": "node editor/build.ts",
+    "check": "node editor/check.ts",
+    "draft": "node editor/render.ts --draft",
+    "still": "node editor/still.ts",
+    "render": "node editor/render.ts",
+    "new": "tools/new_project.sh"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.541",
+    "@remotion/renderer": "^4.0.541",
+    "perfect-freehand": "^1.2.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.541",
+    "roughjs": "^4.6.6"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true
+  }
+}

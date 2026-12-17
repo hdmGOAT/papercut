@@ -1,0 +1,36 @@
+# reinstallable dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# generated
+.cache/
+*.tmp
+
+# video projects (and their workflow notes) live in their own private repo inside projects/
+/projects/
+
+# big or personal tool data (rebuild: tools/tts/fetch_model.sh, make_voice_bank.py, DECtalk build)
+tools/tts/models/
+tools/tts/voices/
+tools/tts/retro/dectalk/
+tools/tts/retro/node_modules/
+
+tools/.rec_source
+tools/audio/models/
+tools/audio/.venv-enhance/
+tools/audio/.venv-moss/
+tools/video/models/
+
+# review page store (tools/review)
+/review/
+
+# shared generated sound library (local media, like projects/*/sfx)
+/library/
+
+# example outputs
+/examples/*/exports/
+/examples/*/footage/
+/examples/*/.cache/
+/examples/*/art/face/
+/examples/*/scenes/*.json
