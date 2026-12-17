@@ -1,0 +1,4 @@
+{"version": 1, "fps": 24, "width": 1920, "height": 1080,
+ "video": [{"id": "dusk", "src": "anim:dusk", "in": 0, "out": 6}],
+ "text": [{"id": "t", "text": "dusk", "start": 2.2, "end": 5.4, "style": "title"}],
+ "audio": []}

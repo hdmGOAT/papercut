@@ -41,7 +41,7 @@ SECTIONS = {
               "light_tint", "background", "floor", "motion_blur", "size", "fps"},
     "anim": {"palette", "dither", "grain", "flicker", "vignette", "dust", "boilFps"},
     "editor": {"font", "color", "weight", "titleWeight", "titleCase", "shadow", "slateColor"},
-    "rig": {"squash", "vocal", "static", "face_path"},
+    "rig": {"squash", "vocal", "static", "face_path", "face_casts"},
     "face": {"line", "pupil", "shine", "ink", "white"},
     "fonts": None,
     "foley": None,

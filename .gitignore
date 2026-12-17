@@ -34,3 +34,5 @@ tools/video/models/
 /examples/*/.cache/
 /examples/*/art/face/
 /examples/*/scenes/*.json
+/examples/*/anim/
+/examples/*/anim.json

@@ -31,6 +31,7 @@ Scene format (units are metres; z is up; colors are hex; times are seconds):
     {"type": "model", "file": "footage/rock.glb", "shade": "toon" | "original", "scale": 1, ...},
     {"type": "sticker", "image": "art/smile.png", "size": 0.6, "pos": [...],
      "face": "camera" | "fixed", "border": 0.06, "edge": "#1b1b1f", "spin": 40},
+     # "cast": false  casts no shadow (a face painted on a body, a label on a box)
      # "orbit": r  (with "face": "camera") the card sits r m out from pos toward the lens: a face on a
      #             round body that stays front and centre while the camera moves
     {"type": "ribbon", "points": [[x,y,z], ...], "width": 0.08, "color": "#ff4a1c",
@@ -1018,6 +1019,8 @@ def sticker_card(name, image, o):
         x, y = v.co.x, v.co.y
         v.co = Vector((x * sx, 0, y * sy))
     ob.lineart.usage = "OCCLUSION_ONLY"
+    if not o.get("cast", True):
+        ob.visible_shadow = False          # paint on a surface (a face), not a card standing off it
     move_to(ob, UNLINED)
     return ob
 

@@ -27,6 +27,7 @@ What a project decides (class attributes; subclass Char to change them):
   static       expressions that don't blink
   face_path    where face pictures are
   squash       how much wider a landing squash gets (contact distances allow for it)
+  face_casts   whether the face card casts a shadow on the body (default no: it reads as painted on)
 Every action's timing and size are arguments with plain defaults.
 """
 import math
@@ -72,6 +73,7 @@ class Char:
     static = ("happy", "blink")
     face_path = "art/face/{family}_{state}.png"
     squash = 0.13
+    face_casts = False
 
     def __init__(self, name, pos, turn=0, cam=(0, -10, 2), state="open", parent=None, enter=None, kind=None):
         self.name, self.kind = name, kind or name
@@ -249,6 +251,8 @@ class Char:
         face = {"id": f"{self.name}_face", "type": "sticker", "parent": self.name, "image": swaps[0]["image"],
                 "swap": swaps[1:], "size": fs["size"], "pos": toward(fs["local"], cl, fs["out"]),
                 "border": 0, "face": "camera", "lines": False}
+        if not self.face_casts:
+            face["cast"] = False
         lx, ly, lz = fs["local"]
         if fs["orbit"]:
             face["pos"], face["orbit"] = [lx, 0, lz], round(math.hypot(ly, 0) + fs["out"], 4)

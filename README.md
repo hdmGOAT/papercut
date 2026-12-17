@@ -1,39 +1,154 @@
-# Video workspace
+# papercut
 
-Agent-driven video editing, one folder per video.
+**Make animated videos by talking to an agent.** Characters that act, 3D worlds, painted 2D layers, sound on
+the exact frame and a timeline. Every part is a plain file an agent (or you) can read and change, rendered by
+small tools on your own machine.
+
+<img src="docs/media/finale.gif" width="100%">
+
+<sub>From a showcase video made with papercut. Everything below was made with the tools in this repo.</sub>
+
+## What it makes
+
+### Characters that act
 
 <table>
 <tr>
-<td><img src="docs/media/peekaboo.gif" width="100%"><br><sub>Characters that act and react: a jump scare, startle and shiver (<code>tools/cast</code>)</sub></td>
-<td><img src="docs/media/jeepney.gif" width="100%"><br><sub>3D worlds with practical lights, a camera that rides along (<code>tools/blend</code>)</sub></td>
+<td width="50%"><img src="docs/media/peekaboo.gif" width="100%"></td>
+<td width="50%"><img src="docs/media/interactions.gif" width="100%"></td>
 </tr>
 <tr>
-<td><img src="docs/media/interactions.gif" width="100%"><br><sub>The rig: hops that squash on landing, glances, greetings, bumps</sub></td>
-<td><img src="docs/media/nerd.gif" width="100%"><br><sub>Close-ups and follow-alongs, face sets that swap on exact frames</sub></td>
-</tr>
-<tr>
-<td colspan="2"><img src="docs/media/finale.gif" width="100%"><br><sub>Falling 3D text, the whole cast on cue with the music's beats</sub></td>
+<td><sub>A jump scare: lurch, startle, shiver, blink. Faces swap expressions on exact frames.</sub></td>
+<td><sub>Hops that squash on landing, glances, greetings, bumps. Contact distances allow for the squash, so nobody clips.</sub></td>
 </tr>
 </table>
 
-<sub>From a showcase video made with papercut, in its author's own style (printed paper, grain, dither, on twos).
-Out of the box the tools render plain; looks like this come from <a href="#styles">styles</a>.</sub>
+Bodies are simple shapes with a face card; actions read like a script (`a.travel(...)`, `greet(a, b, t)`,
+`bump(a, b, t)`), and the helpers check for overlaps and tell you who is in frame. → [`tools/cast`](tools/cast), [`examples/hello`](examples/hello)
+
+### 3D worlds and a moving camera
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/jeepney.gif" width="100%"></td>
+<td width="50%"><img src="docs/media/nerd.gif" width="100%"></td>
+</tr>
+<tr>
+<td><sub>Practical lights, time of day, a camera that rides along.</sub></td>
+<td><sub>Close-ups and follow-alongs keyed from the characters' own motion.</sub></td>
+</tr>
+</table>
+
+A scene is one JSON file (shapes, scanned models, stickers, ribbons, lights, camera keys) rendered by
+headless Blender: toon shading, drawn outlines, hard shadows. → [`tools/blend`](tools/blend)
+
+### 2D and 3D in one space
+
+<table>
+<tr>
+<td width="33%"><img src="docs/media/velocity.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/scans-stickers.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/ribbon-stickers.gif" width="100%"></td>
+</tr>
+<tr>
+<td><sub>A wire races across a dotted map; landmarks fold up out of the paper. The camera speeds up and slows down with the wire.</sub></td>
+<td><sub>Scanned 3D models (free CC0 scans, fetched by one command) printed on dithered paper, with stickers and a pen line.</sub></td>
+<td><sub>Flat stickers and a dashed ribbon that wraps behind and in front of a 3D box.</sub></td>
+</tr>
+</table>
+
+Stickers and ribbons live in the same scene as the 3D objects, so they pass in front of and behind each other.
+
+### Painted 2D
+
+<table>
+<tr>
+<td width="33%"><img src="docs/media/2d-plain.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/2d-duo.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/2d-sepia.gif" width="100%"></td>
+</tr>
+<tr>
+<td><sub>Plain</sub></td>
+<td><sub>The same shot, two colours and a dither set in its look</sub></td>
+<td><sub>The same shot, <code>"style": "sepia-film"</code></sub></td>
+</tr>
+</table>
+
+Layers painted from code at different depths, with a drifting camera for parallax. The renderer turns grey
+tones into the look's palette. → [`tools/anim`](tools/anim), [`examples/parallax`](examples/parallax)
+
+### One scene, three styles
+
+<table>
+<tr>
+<td width="33%"><img src="docs/media/style-plain.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/style-printed.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/style-soft.gif" width="100%"></td>
+</tr>
+<tr>
+<td><sub>No style: the default</sub></td>
+<td><sub><code>"style": "printed"</code></sub></td>
+<td><sub><code>"style": ["printed", "soft"]</code></sub></td>
+</tr>
+</table>
+
+The tools render plain. The look comes from [styles](#styles): grain, dither, paper, misregistration,
+wobbly lines, hand-drawn timing.
+
+## How it works
+
+One folder per video. You describe what you want; the agent writes and edits the files, renders cheap drafts,
+looks at their contact sheets, and fixes what's wrong before showing you.
+
+```
+plan.json  ─build─▶  edit.json (timeline)  ─draft─▶  half-size draft + contact sheets  ─render─▶  final mp4
+                        ▲     ▲      ▲
+         footage, voice │     │      │ sound effects, foley on animation cues
+          anim.json (2D)┘     └ footage/3d/*.mp4 (3D scenes, scenes/*.json)
+```
+
+- **Only what changed re-renders.** Every shot is cached by its content, so a draft after a small edit takes seconds.
+- **Checks are numbers.** Overlaps between characters, who is in frame at a cut, flicker, loudness.
+- **Review from your phone.** `tools/review` posts options (sounds, stills, cuts) to a page where you compare, pick and leave notes.
+
+## Quick start
 
 ```bash
-# setup: FFmpeg, Node 22.18+, Python 3.14 or older
+# needs FFmpeg, Node 22.18+, Python ≤ 3.14; Blender for 3D scenes (tested on 5.2)
 npm install
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# new video
 tools/new_project.sh my-video
-cd projects/my-video && claude
+cd projects/my-video && claude          # Claude Code; it reads projects/CLAUDE.md
 ```
 
-Workflow: `docs/workflow.md` (copied to `projects/CLAUDE.md` with your first project). `projects/` is yours: it is ignored here, so it can be its own private repo.
+Try the examples:
+
+```bash
+cd examples/hello && ../../.venv/bin/python scenes/hello.py && ../../tools/blend/render.sh scenes/hello.json --draft
+cp -r examples/parallax projects/ && cd projects/parallax && ../../.venv/bin/python paint_shot.py && npm --prefix ../.. run draft
+```
+
+The agent's instructions are in [`docs/workflow.md`](docs/workflow.md) (copied to `projects/CLAUDE.md` with
+your first project). `projects/` is ignored here, so your videos can live in their own private repo.
+
+## What's inside
+
+| | |
+|---|---|
+| **Timeline** | `editor/`: plan → edit → draft → render, captions and titles, per-shot cache, contact sheets, stills |
+| **3D** | `tools/blend/`: scene JSON → Blender (toon shapes, scanned models, stickers, ribbons, lights, travelling camera, 3D text); `fetch.py` free CC0 models; `worldmap.py` dotted-map floors |
+| **Characters** | `tools/cast/`: `rig.py` bodies and actions, `motion.py` camera and group moves plus checks, `face.py` expression sets |
+| **2D** | `tools/anim/`: `paint.py` layers painted from code, `export.py` → `anim.json`, `footage.py` live footage in the same look |
+| **Sound** | `tools/audio/`: `sfx.py` procedural sound effects (no samples), `foley.py` sounds on animation cues and little character voices, `gen.py` AI sound effects from a prompt, `sync.py` sync two recordings by ear |
+| **Voice** | `tools/tts/narrate.py` narration with pacing, `tools/rec.sh` record, `tools/audio/voice_clean.sh` and `studio_voice.py` cleanup, `segment_take.py` split a read into sentences |
+| **Music** | `tools/music.py` find music you may use and keep the credits; `tools/beats.py` beats to cut on |
+| **Video** | `tools/video/matte.py` cut a person out (no green screen), `pip.py` picture-in-picture, `proxy.sh`, `flicker.py` |
+| **Look** | `tools/style.py` + `styles/`: shareable styles (below) |
+| **Review** | `tools/review/`: compare options on your phone |
 
 ## Styles
 
-papercut's tools render plain by default: outlines and flat tones, no grain, no dither, no "hand-drawn" timing.
 Taste lives in **styles**, folders you can share like skills:
 
 ```
@@ -42,24 +157,19 @@ styles/printed/
   style.json   {"extends": ["inked"], "blend": {...}, "anim": {...}, "editor": {...}, "rig": {...}, "face": {...}, "fonts": {...}, "foley": {...}}
 ```
 
-Each section feeds one tool (3D renderer, 2D shots and styled footage, titles, character rig, faces, fonts, foley).
-A scene, `anim.json` look or `edit.json` theme picks styles with `"style": "printed"` (or a list); a project can
-set them all at once with a `style.json` of its own. A file's own settings always win.
+Each section feeds one tool: the 3D renderer, 2D shots and styled footage, titles, the character rig, faces,
+fonts and foley. A scene, an `anim.json` look or an `edit.json` theme picks styles with `"style": "printed"`
+(or a list); a project can set them all at once with a `style.json` of its own. A file's own settings always win.
 
 ```bash
-python tools/style.py list               # shipped: inked, printed, soft, sepia-film
-python tools/style.py rules printed      # the words, for you or your agent
+python tools/style.py list                  # shipped: inked, printed, soft, sepia-film
+python tools/style.py rules printed         # the words, for you or your agent
 python tools/style.py new my-taste --user   # ~/.config/papercut/styles/my-taste
+python tools/style.py check my-taste
 ```
 
-Found in (first wins): the project's `styles/`, `projects/styles/` (yours, for all your videos),
-`~/.config/papercut/styles/`, then the repo's `styles/`. To share one, send the folder.
-
-## Characters
-
-`tools/cast/`: `rig.py` (simple bodies that hop, squash, blink, emote, greet, bump), `motion.py` (camera
-follow-alongs, lanes that never cross, exits that clear the frame, overlap and framing checks), `face.py`
-(expression sets drawn from code). Start from `examples/hello/`.
+Searched in order: the project's `styles/`, `projects/styles/` (yours, for all your videos),
+`~/.config/papercut/styles/`, then this repo's `styles/`. To share one, send the folder.
 
 ## License
 
