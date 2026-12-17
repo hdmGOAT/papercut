@@ -4,7 +4,7 @@
 the exact frame and a timeline. Every part is a plain file an agent (or you) can read and change, rendered by
 small tools on your own machine.
 
-<img src="docs/media/finale.gif" width="100%">
+<img src="docs/media/finale.webp" width="100%">
 
 <sub>From a showcase video made with papercut. Everything below was made with the tools in this repo.</sub>
 
@@ -14,8 +14,8 @@ small tools on your own machine.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/peekaboo.gif" width="100%"></td>
-<td width="50%"><img src="docs/media/interactions.gif" width="100%"></td>
+<td width="50%"><img src="docs/media/peekaboo.webp" width="100%"></td>
+<td width="50%"><img src="docs/media/interactions.webp" width="100%"></td>
 </tr>
 <tr>
 <td><sub>A jump scare: lurch, startle, shiver, blink. Faces swap expressions on exact frames.</sub></td>
@@ -30,8 +30,8 @@ Bodies are simple shapes with a face card; actions read like a script (`a.travel
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/jeepney.gif" width="100%"></td>
-<td width="50%"><img src="docs/media/nerd.gif" width="100%"></td>
+<td width="50%"><img src="docs/media/jeepney.webp" width="100%"></td>
+<td width="50%"><img src="docs/media/nerd.webp" width="100%"></td>
 </tr>
 <tr>
 <td><sub>Practical lights, time of day, a camera that rides along.</sub></td>
@@ -46,9 +46,9 @@ headless Blender: toon shading, drawn outlines, hard shadows. → [`tools/blend`
 
 <table>
 <tr>
-<td width="33%"><img src="docs/media/velocity.gif" width="100%"></td>
-<td width="33%"><img src="docs/media/scans-stickers.gif" width="100%"></td>
-<td width="33%"><img src="docs/media/ribbon-stickers.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/velocity.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/scans-stickers.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/ribbon-stickers.webp" width="100%"></td>
 </tr>
 <tr>
 <td><sub>A wire races across a dotted map; landmarks fold up out of the paper. The camera speeds up and slows down with the wire.</sub></td>
@@ -63,9 +63,9 @@ Stickers and ribbons live in the same scene as the 3D objects, so they pass in f
 
 <table>
 <tr>
-<td width="33%"><img src="docs/media/2d-plain.gif" width="100%"></td>
-<td width="33%"><img src="docs/media/2d-duo.gif" width="100%"></td>
-<td width="33%"><img src="docs/media/2d-sepia.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/2d-plain.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/2d-duo.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/2d-sepia.webp" width="100%"></td>
 </tr>
 <tr>
 <td><sub>Plain</sub></td>
@@ -81,9 +81,9 @@ tones into the look's palette. → [`tools/anim`](tools/anim), [`examples/parall
 
 <table>
 <tr>
-<td width="33%"><img src="docs/media/style-plain.gif" width="100%"></td>
-<td width="33%"><img src="docs/media/style-printed.gif" width="100%"></td>
-<td width="33%"><img src="docs/media/style-soft.gif" width="100%"></td>
+<td width="33%"><img src="docs/media/style-plain.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/style-printed.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/style-soft.webp" width="100%"></td>
 </tr>
 <tr>
 <td><sub>No style: the default</sub></td>
