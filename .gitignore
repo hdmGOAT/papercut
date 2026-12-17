@@ -32,7 +32,7 @@ tools/video/models/
 /examples/*/exports/
 /examples/*/footage/
 /examples/*/.cache/
-/examples/*/art/face/
+/examples/*/art/
 /examples/*/scenes/*.json
 /examples/*/anim/
 /examples/*/anim.json

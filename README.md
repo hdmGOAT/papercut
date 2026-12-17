@@ -48,12 +48,12 @@ headless Blender: toon shading, drawn outlines, hard shadows. → [`tools/blend`
 <tr>
 <td width="33%"><img src="docs/media/velocity.webp" width="100%"></td>
 <td width="33%"><img src="docs/media/scans-stickers.webp" width="100%"></td>
-<td width="33%"><img src="docs/media/ribbon-stickers.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/rocket.webp" width="100%"></td>
 </tr>
 <tr>
 <td><sub>A wire races across a dotted map; landmarks fold up out of the paper. The camera speeds up and slows down with the wire.</sub></td>
 <td><sub>Scanned 3D models (free CC0 scans, fetched by one command) printed on dithered paper, with stickers and a pen line.</sub></td>
-<td><sub>Flat stickers and a dashed ribbon that wraps behind and in front of a 3D box.</sub></td>
+<td><sub>A rocket built from plain shapes; a pen line spirals round it as it draws on, stickers sit in front and behind (<a href="examples/rocket"><code>examples/rocket</code></a>).</sub></td>
 </tr>
 </table>
 
