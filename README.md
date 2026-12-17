@@ -63,6 +63,17 @@ Stickers and ribbons live in the same scene as the 3D objects, so they pass in f
 
 <table>
 <tr>
+<td width="33%"><img src="docs/media/noir-stage.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/noir-office.webp" width="100%"></td>
+<td width="33%"><img src="docs/media/noir-grid.webp" width="100%"></td>
+</tr>
+<tr>
+<td colspan="3"><sub>From a short noir explainer: every layer (people, light through blinds, dust, a city at night) painted from code, slow parallax pushes, a six-tone sepia palette with an ordered dither and film grain.</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
 <td width="33%"><img src="docs/media/2d-plain.webp" width="100%"></td>
 <td width="33%"><img src="docs/media/2d-duo.webp" width="100%"></td>
 <td width="33%"><img src="docs/media/2d-sepia.webp" width="100%"></td>

@@ -198,11 +198,22 @@ const DRAFT = ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23'];
 const FINAL = ['-c:v', 'h264_nvenc', '-preset', 'p4', '-tune', 'hq', '-rc', 'vbr', '-cq', '19', '-b:v', '0', '-maxrate', '60M', '-bufsize', '120M'];
 
 const part = (file: string) => file.replace(/(\.\w+)$/, '.part$1');
+// Two shots can need the same cache file (identical silent sound, say): the second waits for the first.
+const making = new Map<string, Promise<boolean>>();
 async function cached(file: string, make: (tmp: string) => Promise<unknown>) {
   if (fs.existsSync(file)) return false;
-  await make(part(file));
-  await fsp.rename(part(file), file);
-  return true;
+  if (!making.has(file)) {
+    making.set(file, (async () => {
+      try {
+        await make(part(file));
+        await fsp.rename(part(file), file);
+        return true;
+      } finally {
+        making.delete(file);
+      }
+    })());
+  }
+  return making.get(file)!;
 }
 
 const RATE = 48000;
