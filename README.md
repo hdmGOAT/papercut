@@ -60,3 +60,7 @@ Found in (first wins): the project's `styles/`, `projects/styles/` (yours, for a
 `tools/cast/`: `rig.py` (simple bodies that hop, squash, blink, emote, greet, bump), `motion.py` (camera
 follow-alongs, lanes that never cross, exits that clear the frame, overlap and framing checks), `face.py`
 (expression sets drawn from code). Start from `examples/hello/`.
+
+## License
+
+Public domain ([the Unlicense](LICENSE)): use it for anything, no attribution needed.

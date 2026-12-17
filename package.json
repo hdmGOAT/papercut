@@ -12,6 +12,7 @@
   },
   "keywords": [],
   "type": "module",
+  "license": "Unlicense",
   "dependencies": {
     "@remotion/bundler": "^4.0.541",
     "@remotion/renderer": "^4.0.541",
