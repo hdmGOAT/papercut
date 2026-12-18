@@ -14,11 +14,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 960, 540          # design resolution (one dither pixel each); rendered at 2x
 
-SERIF_B = "/usr/share/fonts/liberation/LiberationSerif-Bold.ttf"
-SERIF = "/usr/share/fonts/liberation/LiberationSerif-Regular.ttf"
-MONO = "/usr/share/fonts/liberation/LiberationMono-Regular.ttf"
-SANS = "/usr/share/fonts/liberation/LiberationSans-Regular.ttf"
-SANS_B = "/usr/share/fonts/liberation/LiberationSans-Bold.ttf"
+# Liberation fonts ship with the repo (SIL OFL), so text looks the same on every machine
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+SERIF_B = os.path.join(FONTS, "LiberationSerif-Bold.ttf")
+SERIF = os.path.join(FONTS, "LiberationSerif-Regular.ttf")
+MONO = os.path.join(FONTS, "LiberationMono-Regular.ttf")
+SANS = os.path.join(FONTS, "LiberationSans-Regular.ttf")
+SANS_B = os.path.join(FONTS, "LiberationSans-Bold.ttf")
 # font roles; a style's "fonts" section (tools/style.py) maps them to its own files
 ROLES = {"title": SANS_B, "body": SANS, "serif": SERIF, "serif_bold": SERIF_B, "mono": MONO}
 

@@ -4,6 +4,8 @@ and write the narration wav + a timing file (paragraph and sentence start times)
 
     tools/tts/.venv/bin/python tools/tts/narrate.py projects/<name>/narration.json
 
+Setup (once): npm run setup narration
+
 Every sentence is cached by (text, voice settings), so changing pacing or fx re-runs in
 seconds; only new or edited sentences are generated again.
 

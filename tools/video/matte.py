@@ -13,7 +13,7 @@ Filming for it: even light, a plain background that doesn't match hair or clothe
 in front of it, and little motion blur (shutter 1/100 or faster).
 When overlaying with ffmpeg after -ss, start on an exact frame time (n / fps): otherwise the cut-out's
 first frame comes slightly late and the first picture is missing the person.
-Weights: tools/video/models, from github.com/PeterL1n/RobustVideoMatting (GPL-3.0) release v1.0.0.
+Setup (once): npm run setup cutout. Weights: tools/video/models, from github.com/PeterL1n/RobustVideoMatting (GPL-3.0) release v1.0.0.
 """
 import argparse
 import json
@@ -42,7 +42,7 @@ if any(abs(int(s.get("rotation", 0))) == 90 for s in j.get("side_data_list", [])
     W, H = H, W
 weights = HERE / "models" / f"rvm_{'mobilenetv3' if a.fast else 'resnet50'}_fp32.torchscript"
 if not weights.exists():
-    sys.exit(f"missing {weights}; see the top of this file")
+    sys.exit(f"missing {weights}: npm run setup cutout")
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 net = torch.jit.load(str(weights), map_location=dev).eval()
 small = min(1.0, 512 / max(W, H))                      # the model finds the person at ~512 px, then refines at full size

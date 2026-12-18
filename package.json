@@ -8,10 +8,15 @@
     "draft": "node editor/render.ts --draft",
     "still": "node editor/still.ts",
     "render": "node editor/render.ts",
-    "new": "tools/new_project.sh"
+    "new": "tools/new_project.sh",
+    "setup": "node tools/setup.ts",
+    "doctor": "node tools/setup.ts --check"
   },
   "keywords": [],
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "license": "Unlicense",
   "dependencies": {
     "@remotion/bundler": "^4.0.541",

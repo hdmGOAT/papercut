@@ -52,6 +52,8 @@ Drafts and renders run `npm run check` first and only redo shots that changed, s
 
 Python is `../../.venv/bin/python`, except `tts/` uses `../../tools/tts/.venv/bin/python`.
 
+If a tool is missing something, `npm --prefix ../.. run doctor` says what to install.
+
 ## Gotchas
 
 - faster-whisper: use `device="cpu", compute_type="int8"`; CUDA fails here.

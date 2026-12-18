@@ -125,15 +125,17 @@ plan.json  ─build─▶  edit.json (timeline)  ─draft─▶  half-size draft
 ## Quick start
 
 ```bash
-# needs FFmpeg, Node 22.18+, Python ≤ 3.14; Blender for 3D scenes (tested on 5.2)
-npm install
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# needs Node 22.18+ and FFmpeg; Blender for 3D scenes (tested on 5.2)
+git clone https://github.com/hdmGOAT/papercut.git && cd papercut
+npm run setup                           # npm run doctor shows what's ready
 
 tools/new_project.sh my-video
 cd projects/my-video && claude          # Claude Code; it reads projects/CLAUDE.md
 ```
 
-Try the examples:
+Narration, voice cleanup and the other AI tools are optional: see [`docs/install.md`](docs/install.md).
+
+Try the examples, from the repo folder:
 
 ```bash
 cd examples/hello && ../../.venv/bin/python scenes/hello.py && ../../tools/blend/render.sh scenes/hello.json --draft
@@ -185,3 +187,4 @@ Searched in order: the project's `styles/`, `projects/styles/` (yours, for all y
 ## License
 
 Public domain ([the Unlicense](LICENSE)): use it for anything, no attribution needed.
+The tools it installs have their own licences; [Remotion](docs/install.md#licences) needs a paid one for larger companies.

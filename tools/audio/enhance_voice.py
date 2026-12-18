@@ -8,7 +8,8 @@
   resemble  Resemble Enhance: denoise + generative enhancement to 44.1 kHz
             --denoise-only   just the denoiser stage (more faithful, less "rebuilt")
 
-Weights live in tools/audio/models (fetch with tools/tts/fetch_model.sh). Output is
+Setup (once): npm run setup voice-cleanup (Resemble Enhance only; Sidon's two .pt files go in
+tools/audio/models/sidon by hand, from huggingface.co/sarulab-speech/sidon-v0.1). Output is
 48 kHz mono float WAV, level-matched to the input; run studio_voice.py after it for
 EQ/compression/loudness.
 """

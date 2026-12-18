@@ -192,10 +192,14 @@ function graph(s: Seg, edit: Edit, draft: boolean) {
   return { inputs, g };
 }
 
-// Encoder choice, measured on this machine (RTX 3050 + Ryzen 2700): the GPU is 3-4x faster than
-// x264 crf 18 with a higher VMAF; for half-size drafts x264 ultrafast wins on start-up time.
+// Encoder choice, measured on an RTX 3050 + Ryzen 2700: the GPU is 3-4x faster than x264 crf 18
+// with a higher VMAF; for half-size drafts x264 ultrafast wins on start-up time. Without an NVIDIA
+// card, finals use x264 crf 18.
 const DRAFT = ['-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '23'];
-const FINAL = ['-c:v', 'h264_nvenc', '-preset', 'p4', '-tune', 'hq', '-rc', 'vbr', '-cq', '19', '-b:v', '0', '-maxrate', '60M', '-bufsize', '120M'];
+const NVENC = ['-c:v', 'h264_nvenc', '-preset', 'p4', '-tune', 'hq', '-rc', 'vbr', '-cq', '19', '-b:v', '0', '-maxrate', '60M', '-bufsize', '120M'];
+const X264 = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18'];
+let finalCodec: Promise<string[]> | undefined;
+const final = () => (finalCodec ??= ffmpeg(['-f', 'lavfi', '-i', 'nullsrc=s=256x256:d=0.1', ...NVENC, '-f', 'null', '-']).then(() => NVENC, () => X264));
 
 const part = (file: string) => file.replace(/(\.\w+)$/, '.part$1');
 // Two shots can need the same cache file (identical silent sound, say): the second waits for the first.
@@ -240,13 +244,14 @@ export async function render(p: Project, o: Options) {
   if (!segs.length) throw new Error('nothing in that range');
 
   const keep = (f: string) => (used.add(f), f);
+  const codec = o.draft ? DRAFT : await final();
   const made = await pool(o.draft ? 6 : 4, segs, async (s) => {
-    const video = keep(path.join(cache, `${o.draft ? 'draft' : 'final'}_${hash([s.content, o.draft ? [DRAFT, s.from, s.n, s.shot.id] : FINAL])}.mp4`));
+    const video = keep(path.join(cache, `${o.draft ? 'draft' : 'final'}_${hash([s.content, o.draft ? [codec, s.from, s.n, s.shot.id] : codec])}.mp4`));
     const { shot } = s;
     const audio = keep(path.join(cache, `sound_${hash([REV, s.probe?.audio ? [s.probe.sig, s.inAt, s.speed, shot.volume, shot.fadeIn, shot.fadeOut] : 0, fps, s.frames, (s.from * RATE) % fps])}.wav`));
     const { inputs, g } = graph(s, edit, o.draft);
     const [fresh] = await Promise.all([
-      cached(video, (tmp) => ffmpeg([...inputs, '-filter_complex', g, '-map', '[out]', '-frames:v', String(s.frames), '-an', ...(o.draft ? DRAFT : FINAL), '-video_track_timescale', '90000', tmp])),
+      cached(video, (tmp) => ffmpeg([...inputs, '-filter_complex', g, '-map', '[out]', '-frames:v', String(s.frames), '-an', ...codec, '-video_track_timescale', '90000', tmp])),
       cached(audio, (tmp) => soundFor(s, fps, tmp)),
     ]);
     return { video, audio, fresh };
