@@ -54,7 +54,23 @@ const VOICES = [
 const REFERENCE_VOICES = ['af_heart', 'am_onyx', 'bf_emma', 'bm_george'];
 
 // ---------- the optional tools ----------
-const enhance = () => { venv(ENHANCE, '3.11'); pip(ENHANCE, '--no-deps', '-r', 'requirements/enhance.txt'); };
+// resemble-enhance imports DeepSpeed, a large package that only its training code uses: a stand-in is enough.
+const DEEPSPEED = {
+  '__init__.py': '"""Stand-in made by tools/setup.ts: resemble-enhance imports DeepSpeed, but only training uses it."""\nclass DeepSpeedConfig: pass\ndef init_distributed(*a, **k): pass\n',
+  'accelerator/__init__.py': 'def get_accelerator(): raise RuntimeError("DeepSpeed stand-in: training is not supported")\n',
+  'runtime/__init__.py': '',
+  'runtime/engine.py': 'class DeepSpeedEngine: pass\n',
+  'runtime/utils.py': 'def clip_grad_norm_(*a, **k): raise RuntimeError("DeepSpeed stand-in: training is not supported")\n',
+};
+const enhance = () => {
+  venv(ENHANCE, '3.11');
+  pip(ENHANCE, '--no-deps', '-r', 'requirements/enhance.txt');
+  for (const [f, text] of Object.entries(DEEPSPEED)) {
+    const to = at(`${ENHANCE}/lib/python3.11/site-packages/deepspeed/${f}`);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, text);
+  }
+};
 const ADDONS: Record<string, Addon> = {
   narration: {
     does: 'narrate a script (Chatterbox)', size: '9 GB', venv: TTS, modules: ['chatterbox', 'kokoro_onnx', 'torch'], files: VOICES,
@@ -66,7 +82,7 @@ const ADDONS: Record<string, Addon> = {
       if (missing.length) run(py(TTS), ['make_voice_bank.py', ...missing], at('tools/tts'));
     },
   },
-  'voice-cleanup': { does: 'clean up a recorded voice (Resemble Enhance)', size: '7 GB', venv: ENHANCE, modules: ['resemble_enhance', 'torch'], files: RESEMBLE, install: enhance },
+  'voice-cleanup': { does: 'clean up a recorded voice (Resemble Enhance)', size: '7 GB', venv: ENHANCE, modules: ['resemble_enhance', 'deepspeed', 'torch'], files: RESEMBLE, install: enhance },
   cutout: { does: 'cut a person out of footage (Robust Video Matting)', size: '6 GB', venv: ENHANCE, modules: ['torch'], files: MATTING, install: enhance },
   'sound-ai': {
     does: 'sound effects from a text prompt (MOSS-SoundEffect)', size: '19 GB', nvidia: true, venv: MOSS, modules: ['moss_soundeffect_v2', 'torch'],
