@@ -1,0 +1,24 @@
+/* Colours come from the demos: paper, ink, the pen line, the dotted map. */
+:root {
+  --pc-paper: #f5f5f2; --pc-sheet: #ffffff; --pc-ink: #1b1d2a; --pc-soft: #565a6b;
+  --pc-pen: #e8432a; --pc-pen-text: #c2321b; --pc-dots: #a9b3de; --pc-ball: #cfc8b4; --pc-block: #86a6cb;
+  --vp-font-family-base: 'Instrument Sans Variable', system-ui, sans-serif;
+  --vp-font-family-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --vp-c-bg: var(--pc-paper); --vp-c-bg-alt: #ecece8; --vp-c-bg-elv: var(--pc-sheet); --vp-c-bg-soft: #eaeae6;
+  --vp-c-text-1: var(--pc-ink); --vp-c-text-2: var(--pc-soft);
+  --vp-c-brand-1: var(--pc-pen-text); --vp-c-brand-2: var(--pc-pen); --vp-c-brand-3: var(--pc-pen-text);
+  --vp-c-brand-soft: rgb(232 67 42 / 0.12);
+  --vp-code-color: var(--pc-ink);
+}
+.dark {
+  --pc-paper: #161823; --pc-sheet: #1f2230; --pc-ink: #eeeeea; --pc-soft: #a6abbe;
+  --pc-pen: #ff6a50; --pc-pen-text: #ff8670; --pc-dots: #4a5588;
+  --vp-c-bg-alt: #11131c; --vp-c-bg-soft: #20232f;
+}
+.vp-doc h1, .vp-doc h2, .vp-doc h3, .VPNavBarTitle .title, .pc h1, .pc h2 {
+  font-family: 'Bricolage Grotesque Variable', var(--vp-font-family-base); letter-spacing: -0.02em; text-wrap: balance;
+}
+.VPNavBarTitle .title { font-weight: 750; font-size: 1.2rem; }
+.vp-doc img, .vp-doc video { border-radius: 4px; }
+.vp-doc div[class*='language-text'] code { font-size: 13px; }
+:focus-visible { outline: 2px solid var(--pc-pen); outline-offset: 2px; }

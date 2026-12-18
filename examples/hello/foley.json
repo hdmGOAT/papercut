@@ -1,0 +1,6 @@
+{"kinds": {"hop": {"voice": "jump", "db": -17},
+           "land": {"sound": "land", "db": -14, "gap": 0.07},
+           "bump": {"sfx": "thock", "db": -9}},
+ "voices": {"a": {"f0": 620, "vowel": "i", "len": 0.14},
+            "b": {"f0": 300, "vowel": "o", "len": 0.16}},
+ "sizes": {"a": 1.0, "b": 1.4}, "chirp_gap": 0.4}

@@ -4,6 +4,8 @@
 the exact frame and a timeline. Every part is a plain file an agent (or you) can read and change, rendered by
 small tools on your own machine.
 
+**[Website and docs](https://hdmgoat.github.io/papercut/)**: demos with sound, guides, every tool.
+
 <img src="docs/media/finale.webp" width="100%">
 
 <sub>From a showcase video made with papercut. Everything below was made with the tools in this repo.</sub>

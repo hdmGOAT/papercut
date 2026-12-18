@@ -1,0 +1,4 @@
+{"version": 1, "fps": 24, "width": 1920, "height": 1080,
+ "video": [{"id": "hello", "src": "footage/3d/hello.mp4", "in": 0, "out": 6}],
+ "text": [],
+ "audio": [{"id": "touches", "src": "sfx/hello.wav", "start": 0, "in": 0, "out": 6}]}

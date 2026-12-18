@@ -1,0 +1,15 @@
+{
+  "name": "papercut-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node .vitepress/tools.ts && vitepress dev",
+    "build": "node .vitepress/tools.ts && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.0.0",
+    "@fontsource-variable/instrument-sans": "^5.0.0",
+    "vitepress": "1.6.4"
+  }
+}
