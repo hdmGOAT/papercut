@@ -73,7 +73,7 @@ bump(a, b, t + 0.5)</code></pre>
     <section class="band style-band">
       <Edge :seed="12" />
       <div class="in split flip">
-        <div class="print"><Film :key="style.id" :name="`style-${style.id}`" :alt="`A ball and a block, style: ${style.label}`" /></div>
+        <div class="print"><Film :key="style.id" :name="`style-${style.id}`" :alt="`A ball and a block, style: ${style.label}`" early /></div>
         <div>
           <h2>Your taste is a folder</h2>
           <p>The tools render plain. The look comes from a style: settings for every tool, plus rules in plain words that the agent reads before it starts. Send someone the folder and they have your look.</p>
@@ -102,7 +102,7 @@ bump(a, b, t + 0.5)</code></pre>
     <section class="band night">
       <Edge :seed="33" />
       <div class="in">
-        <div class="print finale"><Film name="finale" alt="The papercut characters in a warm lit room, hopping onto big letters that spell papercut" /></div>
+        <div class="print finale"><Film early name="finale" alt="The papercut characters in a warm lit room, hopping onto big letters that spell papercut" /></div>
         <div class="start">
           <h2>Start here</h2>
           <div class="term">

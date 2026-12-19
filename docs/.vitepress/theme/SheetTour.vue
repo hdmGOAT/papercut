@@ -113,7 +113,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); removeEvent
         <svg class="lines" :viewBox="`0 0 ${W} ${H}`" aria-hidden="true"><path v-for="(d, i) in LINES" :key="i" :ref="(e: any) => e && (paths[i] = e)" :d="d" /></svg>
         <article v-for="(c, i) in STOPS" :key="c.id" :style="{ left: `${c.x}px`, top: `${c.y}px`, '--r': `${c.r}deg` }">
           <h2>{{ c.title }}</h2>
-          <div class="print"><Film :name="c.id" :alt="c.alt" :rest="live && focus !== i" /></div>
+          <div class="print"><Film :name="c.id" :alt="c.alt" :rest="live && focus !== i" early /></div>
           <p>{{ c.text }}</p>
         </article>
         <div v-for="c in STOPS" :key="c.friend" class="friend" :style="{ left: `${c.fx}px`, top: `${c.fy}px`, width: `${c.fw}px` }"><Critter :who="c.friend" /></div>
