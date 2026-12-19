@@ -5,5 +5,6 @@ draws on, and flat stickers drawn from code, all in the same space, so the body 
 stickers behind it. Rendered with the `printed` style.
 
 ```bash
-../../.venv/bin/python scenes/rocket.py && ../../tools/blend/render.sh scenes/rocket.json --draft
+npm run py scenes/rocket.py
+npm run 3d scenes/rocket.json -- --draft
 ```

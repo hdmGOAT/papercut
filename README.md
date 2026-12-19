@@ -140,8 +140,16 @@ Narration, voice cleanup and the other AI tools are optional: see [`docs/install
 Try the examples, from the repo folder:
 
 ```bash
-cd examples/hello && ../../.venv/bin/python scenes/hello.py && ../../tools/blend/render.sh scenes/hello.json --draft
-cp -r examples/parallax projects/ && cd projects/parallax && ../../.venv/bin/python paint_shot.py && npm --prefix ../.. run draft
+# a 3D scene
+cd examples/hello
+npm run py scenes/hello.py
+npm run 3d scenes/hello.json -- --draft
+
+# a 2D shot, from the repo folder again
+cp -r examples/parallax projects/
+cd projects/parallax
+npm run py paint_shot.py
+npm run draft
 ```
 
 The agent's instructions are in [`docs/workflow.md`](docs/workflow.md) (copied to `projects/CLAUDE.md` with

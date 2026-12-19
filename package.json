@@ -9,6 +9,9 @@
     "still": "node editor/still.ts",
     "render": "node editor/render.ts",
     "new": "tools/new_project.sh",
+    "py": "cd \"$INIT_CWD\" && \"$npm_config_local_prefix/.venv/bin/python\"",
+    "3d": "cd \"$INIT_CWD\" && \"$npm_config_local_prefix/tools/blend/render.sh\"",
+    "foley": "cd \"$INIT_CWD\" && \"$npm_config_local_prefix/.venv/bin/python\" \"$npm_config_local_prefix/tools/audio/foley.py\"",
     "setup": "node tools/setup.ts",
     "doctor": "node tools/setup.ts --check"
   },

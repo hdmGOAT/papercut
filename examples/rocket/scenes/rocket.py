@@ -1,8 +1,8 @@
 """2D and 3D in one space: a rocket built from plain shapes, a dashed pen line that spirals around it
 as it draws on, and flat stickers (drawn here from code) that sit in front of and behind it.
 
-    ../../.venv/bin/python scenes/rocket.py                   # -> scenes/rocket.json + art/*.png
-    ../../tools/blend/render.sh scenes/rocket.json --draft    # half-size video
+    npm run py scenes/rocket.py                   # -> scenes/rocket.json + art/*.png
+    npm run 3d scenes/rocket.json -- --draft    # half-size video
 """
 import json
 import math

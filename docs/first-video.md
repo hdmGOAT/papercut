@@ -7,9 +7,11 @@ This takes you from a fresh [install](./install) to a finished mp4, then hands t
 Copy the example into `projects/`, paint its layers, and render a draft:
 
 ```bash
-cp -r examples/parallax projects/ && cd projects/parallax
-../../.venv/bin/python paint_shot.py
-npm --prefix ../.. run draft
+cp -r examples/parallax projects/
+cd projects/parallax
+
+npm run py paint_shot.py
+npm run draft
 ```
 
 You get `exports/drafts/draft_01.mp4`, a half-size video with the timecode and shot name on it, and a
@@ -19,7 +21,7 @@ Now change the look. In `anim.json`, set `"look": {"style": "sepia-film"}` and r
 When you like it, render the final of that draft:
 
 ```bash
-npm --prefix ../.. run render -- --of 2
+npm run render -- --of 2
 ```
 
 ## A 3D scene with sound
@@ -28,13 +30,20 @@ This one needs Blender. It makes the clip from the home page. For the printed lo
 `"style": ["printed", "soft"]` to `SCENE` in `scenes/hello.py` first.
 
 ```bash
-cp -r examples/hello projects/ && cd projects/hello        # from the repo folder
-../../.venv/bin/python scenes/hello.py                     # writes the scene and its sound cues
-../../tools/blend/render.sh scenes/hello.json --sheet      # 8 frames, to check
-../../tools/blend/render.sh scenes/hello.json              # the full shot
-mkdir -p sfx
-../../.venv/bin/python ../../tools/audio/foley.py foley.json scenes/hello.cues.json -o sfx/hello.wav --length 6
-npm --prefix ../.. run draft
+# from the papercut folder
+cp -r examples/hello projects/
+cd projects/hello
+
+# write the scene and its sound cues
+npm run py scenes/hello.py
+
+# check 8 frames, then render the full shot
+npm run 3d scenes/hello.json -- --sheet
+npm run 3d scenes/hello.json
+
+# make the sounds, then put it together
+npm run foley foley.json scenes/hello.cues.json -- -o sfx/hello.wav --length 6
+npm run draft
 ```
 
 `foley.json` says what each kind of cue sounds like, and `edit.json` puts the shot and its sound on the timeline.
@@ -45,8 +54,10 @@ Move something in `scenes/hello.py`, run the steps again, and the sound follows.
 ## Your own video
 
 ```bash
-tools/new_project.sh my-video          # from the repo folder
-cd projects/my-video && claude
+# from the papercut folder
+npm run new my-video
+cd projects/my-video
+claude
 ```
 
 Put any footage in `footage/`, then say what you want. The agent reads [the workflow notes](./workflow),

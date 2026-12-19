@@ -1,8 +1,8 @@
 """Two plain shapes meet and say hello: the smallest tools/cast scene.
 
-    ../../.venv/bin/python scenes/hello.py                   # -> scenes/hello.json (+ faces in art/face/)
-    ../../tools/blend/render.sh scenes/hello.json --sheet    # check 8 frames
-    ../../tools/blend/render.sh scenes/hello.json --draft    # half-size video
+    npm run py scenes/hello.py                   # -> scenes/hello.json (+ faces in art/face/)
+    npm run 3d scenes/hello.json -- --sheet    # check 8 frames
+    npm run 3d scenes/hello.json -- --draft    # half-size video
 
 Plain by default. Try a style: add "style": "printed" (or ["printed", "soft"]) to SCENE below,
 or put a style.json in this folder ({"extends": ["printed"]}); `python ../../tools/style.py list`.

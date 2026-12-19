@@ -14,10 +14,10 @@ not only in this project.
 
 1. `clips.json`: tagged footage moments. Search it before rescanning footage; add what you find.
 2. `plan.json`: scenes, script, clips.
-3. `npm --prefix ../.. run build`: plan -> `edit.json`. Overwrites hand edits (one backup, `edit.prev.json`).
+3. `npm run build`: plan -> `edit.json`. Overwrites hand edits (one backup, `edit.prev.json`).
 4. `edit.json`: the timeline. Edit directly. Lock in this order: voice and pacing, picture, then captions and sound.
-5. `npm --prefix ../.. run draft` (`-- --from 12 --to 20` for a section): `exports/drafts/draft_NN.mp4`, half size, with timecode and shot ids. Look at the contact sheets it prints (changed shots only) and fix what's wrong before showing the user. Apply all their notes, then make one new draft.
-6. `npm --prefix ../.. run render -- --of NN`: final of the approved draft, `exports/<name>.mp4`. Only when the user asks.
+5. `npm run draft` (`-- --from 12 --to 20` for a section): `exports/drafts/draft_NN.mp4`, half size, with timecode and shot ids. Look at the contact sheets it prints (changed shots only) and fix what's wrong before showing the user. Apply all their notes, then make one new draft.
+6. `npm run render -- --of NN`: final of the approved draft, `exports/<name>.mp4`. Only when the user asks.
 
 Drafts and renders run `npm run check` first and only redo shots that changed, so drafting often is cheap. Exact single frames: `node ../../editor/still.ts <sec>...`.
 
@@ -52,7 +52,7 @@ Drafts and renders run `npm run check` first and only redo shots that changed, s
 
 Python is `../../.venv/bin/python`, except `tts/` uses `../../tools/tts/.venv/bin/python`.
 
-If a tool is missing something, `npm --prefix ../.. run doctor` says what to install.
+If a tool is missing something, `npm run doctor` says what to install.
 
 ## Gotchas
 

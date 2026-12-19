@@ -1,8 +1,8 @@
 """A 2D parallax shot painted from code: paper-cut hills at dusk, a slow drifting camera.
 
     cp -r examples/parallax projects/ && cd projects/parallax     # the editor works on projects/<name>
-    ../../.venv/bin/python paint_shot.py      # -> anim/layers/dusk/*.png + anim.json
-    npm --prefix ../.. run draft              # edit.json plays it: {"src": "anim:dusk"}
+    npm run py paint_shot.py      # -> anim/layers/dusk/*.png + anim.json
+    npm run draft             # edit.json plays it: {"src": "anim:dusk"}
 
 Layers are greyscale (0 ink, 1 paper); anim.json's look turns tone into colour, with the plain look
 by default. Try "look": {"style": "sepia-film"} or your own palette there.

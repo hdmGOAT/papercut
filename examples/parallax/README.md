@@ -5,6 +5,8 @@ drifting camera, through the editor's anim renderer. The look (palette, dither, 
 `anim.json`'s "look": plain unless it names a style.
 
 ```bash
-cp -r examples/parallax projects/ && cd projects/parallax
-../../.venv/bin/python paint_shot.py && npm --prefix ../.. run draft
+cp -r examples/parallax projects/
+cd projects/parallax
+npm run py paint_shot.py
+npm run draft
 ```

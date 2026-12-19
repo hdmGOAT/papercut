@@ -162,6 +162,7 @@ def main():
     m = style.apply(m, "foley")
     cues = sum((json.load(open(c)) for c in a.cues), [])
     out, placed = build(m, cues, a.length, Path(a.map).parent.parent if Path(a.map).parent.name == "sounds" else Path("."))
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     sf.write(a.out, out, SR, subtype="PCM_24")
     print(f"{a.out}: {len(cues)} cues -> " + ", ".join(f"{k} {v}" for k, v in sorted(placed.items())))
     if a.post:
