@@ -175,6 +175,7 @@ def main(cfg_path):
         chain = FX.get(cfg.get("fx", "clean"), "anull") + ",loudnorm=I=-16:TP=-2,alimiter=limit=0.63:attack=3:release=60:level=disabled"
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw.name, "-af", chain, "-ar", str(SR), str(dst)], check=True)
     tp = proj / cfg.get("timing", "anim/timing.json")
+    tp.parent.mkdir(parents=True, exist_ok=True)
     tp.write_text(json.dumps({"total": round(total, 3), "paragraphs": items, "inserts": inserts}, indent=1))
     for it in items:
         print(f"p{it['n']:02d}  start {it['start']:7.2f}  dur {it['dur']:6.2f}")

@@ -116,9 +116,17 @@ function run(cmd: string, args: string[], cwd = ROOT) {
   // A shell's active environment must not leak into the ones made here.
   const { VIRTUAL_ENV: _, ...env } = process.env;
   // Some packages are 600 MB+: on a slow line, uv's own 30 s limit gives up too early.
+  // Dozens of downloads at once would starve each other there too.
   env.UV_HTTP_TIMEOUT ??= '300';
-  const r = spawnSync(cmd, args, { cwd, env, stdio: 'inherit' });
-  if (r.error || r.status) throw new Stop(`this step failed: ${path.basename(cmd)} ${args.join(' ')}`);
+  env.UV_CONCURRENT_DOWNLOADS ??= '4';
+  let r, began, tries = 0;
+  do {
+    if (tries) note(`\nThat stopped partway, most likely the connection. Trying again (${tries} of 3); finished downloads are kept.`);
+    began = Date.now();
+    r = spawnSync(cmd, args, { cwd, env, stdio: 'inherit' });
+    // A mistake fails at once; a dropped download fails late, and is worth another go.
+  } while (r.status && !r.signal && cmd === uvPath && Date.now() - began > 60_000 && ++tries <= 3);
+  if (r.error || r.status !== 0) throw new Stop(`this step failed: ${path.basename(cmd)} ${args.join(' ')}`);
 }
 const has = (v: string, modules: string[]) =>
   fs.existsSync(py(v)) && out(py(v), ['-I', '-c', 'import importlib.util as u, sys; sys.exit(not all(u.find_spec(m) for m in sys.argv[1:]))', ...modules]) !== null;
