@@ -9,9 +9,9 @@ styles/printed/
 ```
 
 <div class="three">
-<figure><Clip name="style-plain" alt="A ball and a block with no style" /><figcaption>No style</figcaption></figure>
-<figure><Clip name="style-printed" alt="The same scene, printed" /><figcaption><code>printed</code></figcaption></figure>
-<figure><Clip name="style-soft" alt="The same scene, printed and soft" /><figcaption><code>printed</code> + <code>soft</code></figcaption></figure>
+<figure><Film name="style-plain" alt="A ball and a block with no style" /><figcaption>No style</figcaption></figure>
+<figure><Film name="style-printed" alt="The same scene, printed" /><figcaption><code>printed</code></figcaption></figure>
+<figure><Film name="style-soft" alt="The same scene, printed and soft" /><figcaption><code>printed</code> + <code>soft</code></figcaption></figure>
 </div>
 
 ## Use one
@@ -44,8 +44,11 @@ A file's own settings always win over its styles.
 From the repo folder:
 
 ```bash
-.venv/bin/python tools/style.py new my-taste --user    # one you can use in every video
-.venv/bin/python tools/style.py check my-taste         # catches typos and broken settings
+# one you can use in every video
+npm run py tools/style.py new my-taste -- --user
+
+# catch typos and broken settings
+npm run py tools/style.py check my-taste
 ```
 
 Write rules in `STYLE.md` the way you'd tell a person: "never scale-pop an entrance". The agent reads them

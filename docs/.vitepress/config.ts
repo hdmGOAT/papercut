@@ -8,7 +8,12 @@ export default defineConfig({
   base: '/papercut/',
   cleanUrls: true,
   srcExclude: ['node_modules/**'],
+  // The three fonts on every page, asked for before the stylesheet is read.
+  transformHead: ({ assets }) => assets.filter((a) => /(titan-one|bricolage-grotesque-latin-wght-normal|instrument-sans-latin-wght-normal)[.\-\w]*\.woff2$/.test(a))
+    .map((href) => ['link', { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' }]),
+  markdown: { theme: 'dracula-soft', codeTransformers: [{ name: 'readable-comments', span: (n: any) => { n.properties.style = String(n.properties.style ?? '').replace(/#(7b7f8b|6272a4)/i, '#a9aed0'); } }] },
   themeConfig: {
+    siteTitle: false,
     nav: [
       { text: 'Install', link: '/install' },
       { text: 'First video', link: '/first-video' },

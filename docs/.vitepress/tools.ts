@@ -40,6 +40,17 @@ function split(doc: string) {
   return { lead, rest: doc.slice(cut).replace(/^\./, '').replace(/^[ \t]+/, '').replace(/^\s*\n/, '') };
 }
 
+// The help text spells out full paths, which always work. Here they become the short npm commands.
+function short(doc: string) {
+  return doc.split('\n').map((line) => {
+    const m = line.match(/^(\s*(?:usage: )?)(?:\.\.\/\.\.\/)?(\.venv\/bin\/python(?: -I)?|tools\/blend\/render\.sh) (.*)$/);
+    if (!m || (m[2].startsWith('.venv') && !m[3].includes('tools/')) || m[3].endsWith('\\')) return line;
+    const [, lead, cmd, all] = m, [, args, gap, note] = all.match(/^(.*?)(\s{2,})(\S.*)$/) ?? [, all, '', ''];
+    const flag = args!.search(/ \[?-/), call = `${lead}npm run ${cmd.startsWith('.venv') ? 'py' : '3d'} ${flag < 0 ? args : `${args!.slice(0, flag)} --${args!.slice(flag)}`}`;
+    return note ? `${call.padEnd(line.length - note.length - 1)} ${note}` : call;      // keep the notes lined up
+  }).join('\n');
+}
+
 const prose = (s: string) => s.replace(/</g, '&lt;').replace(/\{\{/g, '{ {');
 export function write() {
   const out = path.join(ROOT, 'docs/tools');
@@ -52,7 +63,7 @@ export function write() {
     index += `\n## [${g.name}](./${g.id})\n\n${g.about}\n\n`;
     for (const f of g.files) {
       const { lead, rest } = split(help(f)), name = path.basename(f);
-      page += `\n## ${name}\n\n${prose(lead)}\n\n[\`${f}\`](https://github.com/hdmGOAT/papercut/blob/main/${f})\n` + (rest.trim() ? `\n\`\`\`\`text\n${rest.trimEnd()}\n\`\`\`\`\n` : '');
+      page += `\n## ${name}\n\n${prose(lead)}\n\n[\`${f}\`](https://github.com/hdmGOAT/papercut/blob/main/${f})\n` + (rest.trim() ? `\n\`\`\`\`text\n${short(rest).trimEnd()}\n\`\`\`\`\n` : '');
       index += `- [\`${name}\`](./${g.id}#${name.toLowerCase().replace(/[._]/g, '-')}): ${prose(lead)}\n`;
     }
     fs.writeFileSync(path.join(out, `${g.id}.md`), page);

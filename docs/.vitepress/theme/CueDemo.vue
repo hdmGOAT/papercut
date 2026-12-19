@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The hello example with its real cue file under it: each mark lights as its sound plays.
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { withBase } from 'vitepress';
 import cues from '../../media/hello.cues.json';
 
@@ -13,12 +13,16 @@ const stop = () => { playing.value = false; cancelAnimationFrame(raf); now.value
 const toggle = () => (video.value!.paused ? video.value!.play() : video.value!.pause());
 const seek = (e: Event) => { video.value!.currentTime = now.value = +(e.target as HTMLInputElement).value; };
 const lit = (t: number) => now.value >= t && now.value < t + 0.22 && now.value > 0;
-onBeforeUnmount(() => cancelAnimationFrame(raf));
+// The poster waits until it's nearly on screen; the clip itself waits for Play.
+const near = ref(false);
+let io: IntersectionObserver | undefined;
+onMounted(() => { io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.value = true; io!.disconnect(); } }, { rootMargin: '600px' }); io.observe(video.value!); });
+onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); });
 </script>
 <template>
   <figure class="cue">
     <div class="screen">
-      <video ref="video" :src="withBase('/hello.mp4')" :poster="withBase('/hello.webp')" playsinline preload="metadata"
+      <video ref="video" :src="withBase('/hello.mp4')" :poster="near ? withBase('/hello.webp') : undefined" playsinline preload="none"
         aria-label="A ball hops over to a block, they greet each other, and the ball bumps the block"
         @play="start" @pause="stop" @ended="stop" @click="toggle" />
       <button type="button" :class="{ playing }" @click="toggle">{{ playing ? 'Pause' : 'Play with sound' }}</button>
@@ -41,7 +45,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
   </figure>
 </template>
 <style scoped>
-.cue { margin: 0; background: var(--pc-sheet); border: 1.5px solid var(--pc-ink); }
+.cue { margin: 0; background: var(--pc-sheet); border: 2px solid var(--pc-ink); }
 .screen { position: relative; }
 video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 0; cursor: pointer; }
 button { position: absolute; left: 16px; bottom: 16px; padding: 10px 18px; background: #1b1d2a; color: #fff; font-weight: 600; transition: opacity 0.2s; }
